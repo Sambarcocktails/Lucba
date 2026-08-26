@@ -1,0 +1,2357 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="lOGO.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucba</title>
+    <meta name="description" content="LUCBA diseña experiencias, atmósferas y momentos." />
+    <meta property="og:image" content="lOGO.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;300;400&family=Oswald:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --verde-rolex: #0b3d2e;
+        --verde-profundo: #0A2B20;
+        --dorado-rolex: #c9a24d;
+        --blanco: #ffffff;
+        --negro: #000000;
+        --gris-oscuro: #1a1a1a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: var(--verde-profundo);
+        color: var(--blanco);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 43, 32, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1.5rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+      }
+
+      .nav-left,
+      .nav-right {
+        display: flex;
+        gap: 2.5rem;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        flex: 1;
+      }
+
+      .nav-right {
+        justify-content: flex-end;
+      }
+
+      .nav-left a,
+      .nav-right a {
+        color: var(--blanco);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-left a::after,
+      .nav-right a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--dorado-rolex);
+        transition: width 0.3s ease;
+      }
+
+      .nav-left a:hover,
+      .nav-right a:hover {
+        color: var(--dorado-rolex);
+      }
+
+      .nav-left a:hover::after,
+      .nav-right a:hover::after {
+        width: 100%;
+      }
+
+      .logo-center {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .logo-center img {
+        height: 110px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .hamburger {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: none;
+      }
+
+      @media (max-width: 968px) {
+        .header-container {
+          padding: 1rem 1.5rem;
+          justify-content: center;
+        }
+
+        .nav-left,
+        .nav-right {
+          display: none;
+        }
+
+        .logo-center {
+          position: static;
+          transform: none;
+          height: 93px;
+          margin: 0 auto;
+        }
+
+        .logo-center img {
+          height: 93px;
+        }
+
+        .hamburger {
+          display: block;
+          position: absolute;
+          bottom: -15px;
+          left: 1.5rem;
+          width: 0;
+          height: 0;
+          border-left: 15px solid transparent;
+          border-right: 15px solid transparent;
+          border-bottom: 25px solid var(--dorado-rolex);
+          cursor: pointer;
+          transition: transform 0.4s ease;
+          z-index: 1001;
+        }
+
+        .hamburger.active {
+          transform: rotate(90deg);
+        }
+
+        .mobile-menu {
+          display: block;
+          position: fixed;
+          top: 0;
+          left: -100%;
+          width: 80%;
+          max-width: 320px;
+          height: 100vh;
+          background: rgba(11, 61, 46, 0.98);
+          backdrop-filter: blur(15px);
+          z-index: 999;
+          transition: left 0.4s ease;
+          padding: 8rem 2rem 2rem;
+        }
+
+        .mobile-menu.active {
+          left: 0;
+        }
+
+        .mobile-menu nav {
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        .mobile-menu a {
+          color: var(--blanco);
+          text-decoration: none;
+          font-family: 'Oswald', sans-serif;
+          font-weight: 300;
+          font-size: 1.2rem;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+          transition: all 0.3s ease;
+          padding: 0.5rem 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu a:hover {
+          color: var(--dorado-rolex);
+          padding-left: 1rem;
+        }
+
+        header {
+          background: rgba(10, 43, 32, 0.98);
+        }
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, var(--negro) 0%, var(--verde-profundo) 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 0 2rem;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('Hero1.jpg');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.15;
+        z-index: 0;
+      }
+
+      @media (max-width: 968px) {
+        .hero::before {
+          background-image: url('Hero2.jpg');
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 900px;
+      }
+
+      .hero h1 {
+        font-family: 'Urbanist', sans-serif;
+        font-weight: 100;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        letter-spacing: 10px;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        line-height: 1.3;
+      }
+
+      @media (max-width: 968px) {
+        .hero {
+          padding-top: 4rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(1.8rem, 4vw, 2.5rem);
+          letter-spacing: 6px;
+          margin-top: 2rem;
+        }
+      }
+
+      .hero .divider {
+        width: 120px;
+        height: 1px;
+        background: var(--dorado-rolex);
+        margin: 2rem auto;
+      }
+
+      .hero p {
+        font-weight: 300;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        letter-spacing: 3px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .historia {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        padding: 8rem 2rem;
+        background: var(--verde-profundo);
+      }
+
+      .historia-container {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .section-title {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: clamp(2rem, 4vw, 3rem);
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        margin-bottom: 3rem;
+        color: var(--dorado-rolex);
+      }
+
+      .historia-text {
+        font-weight: 300;
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        letter-spacing: 1.5px;
+        line-height: 2;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .experiencia {
+        min-height: 100vh;
+        padding: 8rem 2rem;
+        background: linear-gradient(180deg, var(--verde-profundo) 0%, var(--verde-rolex) 100%);
+      }
+
+      .experiencia-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .experiencia-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-top: 4rem;
+      }
+
+      .copa-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .copa-wrapper {
+        position: relative;
+        width: 280px;
+        height: 450px;
+      }
+
+      .copa-base {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90px;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.35);
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      .copa-stem {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 6px;
+        height: 120px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.25) 100%);
+        z-index: 2;
+      }
+
+      .copa-glass {
+        position: absolute;
+        bottom: 132px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 200px;
+        height: 300px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top: none;
+        border-radius: 0 0 100px 100px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.03) 100%);
+        overflow: hidden;
+        z-index: 3;
+      }
+
+      .liquid {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0%;
+        background: rgba(201, 162, 77, 0.6);
+        transition: all 0.8s ease;
+        border-radius: 0 0 100px 100px;
+      }
+
+      .ice-cubes {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .ice-cube {
+        width: 30px;
+        height: 30px;
+        background: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        transform: rotate(45deg);
+      }
+
+      .copa-name {
+        margin-top: 2rem;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 1.5rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--dorado-rolex);
+      }
+
+      .ingredientes-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .cocktail-selector {
+        margin-bottom: 2rem;
+      }
+
+      .cocktail-category {
+        margin-bottom: 2rem;
+      }
+
+      .cocktail-category-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        cursor: pointer;
+        user-select: none;
+        padding: 0.75rem 0;
+        transition: all 0.3s ease;
+      }
+
+      .cocktail-category-header:hover {
+        opacity: 0.8;
+      }
+
+      .category-arrow {
+        font-size: 0.9rem;
+        color: var(--dorado-rolex);
+        transition: transform 0.3s ease;
+        display: inline-block;
+        width: 20px;
+      }
+
+      .category-arrow.expanded {
+        transform: rotate(90deg);
+      }
+
+      .cocktail-category h3 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(201, 162, 77, 0.8);
+        margin: 0;
+      }
+
+      .cocktail-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+        opacity: 0;
+      }
+
+      .cocktail-buttons.expanded {
+        max-height: 800px;
+        opacity: 1;
+        margin-top: 1rem;
+      }
+
+      .cocktail-btn {
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(201, 162, 77, 0.3);
+        color: var(--blanco);
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .cocktail-btn:hover {
+        background: rgba(201, 162, 77, 0.1);
+        border-color: var(--dorado-rolex);
+      }
+
+      .cocktail-btn.active {
+        background: rgba(201, 162, 77, 0.25);
+        border-color: var(--dorado-rolex);
+        box-shadow: 0 0 25px rgba(201, 162, 77, 0.4);
+      }
+
+      .cocktail-btn.selected::after {
+        content: '\2713';
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 24px;
+        height: 24px;
+        background: var(--dorado-rolex);
+        color: var(--verde-profundo);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .ingredientes-list h4 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .ingredientes-container-wrapper {
+        min-height: 80px;
+      }
+
+      .ingredientes-placeholder {
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+        color: rgba(255, 255, 255, 0.4);
+        font-weight: 300;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .ingrediente-btn {
+        display: inline-block;
+        margin: 0.5rem 0.5rem 0.5rem 0;
+        padding: 0.7rem 1.5rem;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--blanco);
+        font-size: 0.9rem;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .ingrediente-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .ingrediente-btn.selected {
+        background: rgba(201, 162, 77, 0.25);
+        border-color: var(--dorado-rolex);
+        color: var(--dorado-rolex);
+      }
+
+      .reset-btn {
+        margin-top: 2rem;
+        padding: 1rem 2rem;
+        background: transparent;
+        border: 1px solid var(--dorado-rolex);
+        color: var(--dorado-rolex);
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .reset-btn:hover {
+        background: rgba(201, 162, 77, 0.1);
+      }
+
+      @media (max-width: 968px) {
+        .experiencia-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .copa-container {
+          order: 1;
+        }
+
+        .ingredientes-panel {
+          order: 2;
+        }
+
+        .copa-wrapper {
+          width: 220px;
+          height: 380px;
+        }
+
+        .copa-glass {
+          width: 160px;
+          height: 250px;
+        }
+
+        .copa-name {
+          font-size: 1.2rem;
+        }
+
+        .cocktail-buttons {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.75rem;
+        }
+
+        .cocktail-btn {
+          padding: 0.85rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      /* ===== GALLERY ===== */
+      .imagenes {
+        padding: 8rem 2rem;
+        background: var(--negro);
+      }
+
+      .imagenes-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .imagenes-grid {
+        margin-top: 4rem;
+        position: relative;
+        overflow: hidden;
+        height: 600px;
+      }
+
+      .gallery-track {
+        display: flex;
+        gap: 3rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        animation: smoothScroll 60s linear infinite;
+        will-change: transform;
+      }
+
+      @keyframes smoothScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .imagen-item {
+        flex-shrink: 0;
+        width: 300px;
+        height: 500px;
+        overflow: hidden;
+        transition: transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
+        align-self: center;
+      }
+
+      .imagen-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.8);
+        transition: filter 0.6s ease;
+        display: block;
+      }
+
+      .imagen-item.zoom-active {
+        transform: scale(1.08);
+      }
+
+      .imagen-item.zoom-active img {
+        filter: brightness(1);
+      }
+
+      @media (max-width: 968px) {
+        .imagenes-grid {
+          height: 440px;
+        }
+
+        .gallery-track {
+          gap: 2rem;
+          animation-duration: 50s;
+        }
+
+        .imagen-item {
+          width: 280px;
+          height: 380px;
+        }
+      }
+
+      /* ===== PLANES ===== */
+      .planes {
+        padding: 8rem 2rem;
+        background: var(--verde-rolex);
+      }
+
+      .planes-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .planes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 4rem;
+      }
+
+      .plan-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(201, 162, 77, 0.2);
+        padding: 2.5rem 2.5rem 3rem;
+        transition: all 0.4s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .plan-card:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(201, 162, 77, 0.4);
+        transform: translateY(-5px);
+      }
+
+      .plan-card.selected {
+        background: rgba(201, 162, 77, 0.12);
+        border: 2px solid var(--dorado-rolex);
+        box-shadow: 0 10px 40px rgba(201, 162, 77, 0.2);
+      }
+
+      .plan-card.selected::before {
+        content: '\2713';
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 32px;
+        height: 32px;
+        background: var(--dorado-rolex);
+        color: var(--verde-profundo);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 3;
+      }
+
+      /* ===== VISUAL CARDS (Plata / Oro / Verde) ===== */
+      .plan-visual {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1.586 / 1;
+        border-radius: 14px;
+        padding: 1.4rem 1.5rem;
+        margin-bottom: 2rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+
+      .plan-card:hover .plan-visual {
+        transform: translateY(-3px);
+      }
+
+      .plan-visual .pv-chip {
+        width: 38px;
+        height: 28px;
+        border-radius: 5px;
+        position: relative;
+      }
+
+      .plan-visual .pv-chip::before,
+      .plan-visual .pv-chip::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .plan-visual .pv-chip::after {
+        inset: 4px;
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .plan-visual .pv-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .plan-visual .pv-tier {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+
+      .plan-visual .pv-brand {
+        font-family: 'Urbanist', sans-serif;
+        font-weight: 100;
+        font-size: 1.4rem;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .plan-visual .pv-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .plan-visual .pv-name {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 400;
+        font-size: 1.05rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .plan-visual .pv-meta {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 0.72rem;
+        letter-spacing: 1.5px;
+        opacity: 0.7;
+      }
+
+      .plan-visual .pv-shine {
+        position: absolute;
+        top: -60%;
+        left: -20%;
+        width: 60%;
+        height: 220%;
+        background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+        transform: rotate(18deg);
+        pointer-events: none;
+      }
+
+      .plan-visual .pv-foil {
+        position: absolute;
+        inset: 0;
+        border-radius: 14px;
+        pointer-events: none;
+      }
+
+      .plan-visual .pv-foil svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* PLATA */
+      .plan-visual.plata {
+        background:
+          linear-gradient(135deg, #eef0f2 0%, #c9ccd1 38%, #a7abb2 70%, #8b9099 100%);
+        color: #2a2d33;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 20px rgba(0, 0, 0, 0.25);
+      }
+      .plan-visual.plata .pv-chip {
+        background: linear-gradient(135deg, #b8bcc2, #9aa0a8);
+      }
+      .plan-visual.plata .pv-foil svg path { fill: rgba(255, 255, 255, 0.05); }
+
+      /* ORO */
+      .plan-visual.oro {
+        background:
+          linear-gradient(135deg, #f4e4b8 0%, #d8b86a 35%, #c9a24d 62%, #a8842f 100%);
+        color: #3a2c0e;
+        box-shadow: inset 0 1px 0 rgba(255, 245, 210, 0.55), 0 6px 22px rgba(201, 162, 77, 0.3);
+      }
+      .plan-visual.oro .pv-chip {
+        background: linear-gradient(135deg, #e6cf94, #c9a24d);
+      }
+      .plan-visual.oro .pv-foil svg path { fill: rgba(255, 240, 200, 0.07); }
+
+      /* VERDE */
+      .plan-visual.verde {
+        background:
+          linear-gradient(135deg, #1f6a52 0%, #0e4a37 42%, #0b3d2e 68%, #082a20 100%);
+        color: #e9e2c4;
+        box-shadow: inset 0 1px 0 rgba(201, 162, 77, 0.25), 0 6px 22px rgba(0, 0, 0, 0.4);
+      }
+      .plan-visual.verde .pv-chip {
+        background: linear-gradient(135deg, #2c7d62, #154f3c);
+      }
+      .plan-visual.verde .pv-foil svg path { fill: rgba(201, 162, 77, 0.06); }
+
+      .plan-nombre {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 1.8rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--dorado-rolex);
+        margin-bottom: 1.5rem;
+      }
+
+      .plan-descripcion {
+        font-weight: 300;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2rem;
+      }
+
+      .plan-detalles {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0;
+      }
+
+      .plan-detalles li {
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.7);
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .plan-detalles li::before {
+        content: '\2022';
+        position: absolute;
+        left: 0;
+        color: var(--dorado-rolex);
+        font-size: 1.2rem;
+      }
+
+      .plan-precio {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 400;
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        color: var(--dorado-rolex);
+        margin-top: auto;
+        padding-top: 2rem;
+        text-align: center;
+      }
+
+      /* ===== EVENTO ===== */
+      .evento {
+        min-height: 90vh;
+        padding: 8rem 2rem;
+        background: var(--verde-profundo);
+        display: flex;
+        align-items: center;
+      }
+
+      .evento-container {
+        max-width: 700px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .form-group {
+        margin-bottom: 2rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.8rem;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--dorado-rolex);
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--blanco);
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--dorado-rolex);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 2px rgba(201, 162, 77, 0.2);
+      }
+
+      .form-group select {
+        cursor: pointer;
+      }
+
+      .form-group select option {
+        background: var(--verde-profundo);
+        color: var(--blanco);
+      }
+
+      #otroTipoEventoContainer {
+        margin-top: 1rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      #otroTipoEventoContainer.visible {
+        max-height: 100px;
+      }
+
+      .selected-cocktails,
+      .selected-planes {
+        padding: 1rem;
+        background: rgba(201, 162, 77, 0.1);
+        border: 1px solid var(--dorado-rolex);
+        min-height: 60px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .cocktail-tag,
+      .plan-tag {
+        padding: 0.5rem 1rem;
+        background: rgba(201, 162, 77, 0.3);
+        color: var(--blanco);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        border-radius: 3px;
+      }
+
+      .location-selector {
+        width: 100%;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.2);
+        padding: 1.25rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .location-selector:focus-within {
+        border-color: var(--dorado-rolex);
+        box-shadow: 0 0 0 2px rgba(201,162,77,0.2);
+      }
+
+      .location-type-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .loc-tab {
+        padding: 0.45rem 1rem;
+        background: transparent;
+        border: 1px solid rgba(201,162,77,0.3);
+        color: rgba(255,255,255,0.6);
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.8rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .loc-tab:hover {
+        border-color: var(--dorado-rolex);
+        color: var(--dorado-rolex);
+      }
+
+      .loc-tab.active {
+        background: rgba(201,162,77,0.2);
+        border-color: var(--dorado-rolex);
+        color: var(--dorado-rolex);
+      }
+
+      .location-grid-container {
+        display: none;
+      }
+
+      .location-grid-container.active {
+        display: block;
+      }
+
+      .zone-label {
+        font-size: 0.78rem;
+        letter-spacing: 1.5px;
+        color: rgba(255,255,255,0.4);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+      }
+
+      .zone-grid {
+        display: grid;
+        gap: 0.4rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .zone-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .zone-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+      .zone-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+      .zone-btn {
+        padding: 0.55rem 0.5rem;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.12);
+        color: rgba(255,255,255,0.65);
+        font-size: 0.78rem;
+        letter-spacing: 1px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: 'Inter', sans-serif;
+        line-height: 1.3;
+      }
+
+      .zone-btn:hover {
+        background: rgba(201,162,77,0.1);
+        border-color: rgba(201,162,77,0.4);
+        color: rgba(255,255,255,0.9);
+      }
+
+      .zone-btn.selected {
+        background: rgba(201,162,77,0.25);
+        border-color: var(--dorado-rolex);
+        color: var(--dorado-rolex);
+      }
+
+      .location-text-input {
+        margin-top: 0.75rem;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: var(--blanco);
+        font-family: 'Inter', sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+      }
+
+      .location-text-input:focus {
+        outline: none;
+        border-color: var(--dorado-rolex);
+      }
+
+      .location-text-input::placeholder {
+        color: rgba(255,255,255,0.3);
+      }
+
+      .location-summary {
+        margin-top: 0.75rem;
+        padding: 0.6rem 1rem;
+        background: rgba(201,162,77,0.08);
+        border-left: 2px solid var(--dorado-rolex);
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        color: rgba(255,255,255,0.75);
+        display: none;
+      }
+
+      .location-summary.visible {
+        display: block;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 1.5rem;
+        background: transparent;
+        border: 2px solid var(--dorado-rolex);
+        color: var(--dorado-rolex);
+        font-family: 'Oswald', sans-serif;
+        font-weight: 400;
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 2rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        background: var(--dorado-rolex);
+        color: var(--verde-profundo);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(201, 162, 77, 0.3);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .send-options {
+        display: none;
+        margin-top: 1.5rem;
+        padding: 2rem;
+        background: rgba(11, 61, 46, 0.85);
+        border: 1px solid rgba(201,162,77,0.35);
+        backdrop-filter: blur(8px);
+        text-align: center;
+        animation: fadeInUp 0.3s ease;
+      }
+
+      .send-options.visible {
+        display: block;
+      }
+
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      .send-options-title {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.7);
+        margin-bottom: 1.5rem;
+      }
+
+      .send-icons {
+        display: flex;
+        gap: 2.5rem;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .send-icon-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        cursor: pointer;
+        background: none;
+        border: 1px solid transparent;
+        padding: 1rem 1.5rem;
+        transition: all 0.3s ease;
+        color: var(--blanco);
+      }
+
+      .send-icon-btn:hover {
+        border-color: var(--dorado-rolex);
+        background: rgba(201,162,77,0.08);
+        transform: translateY(-3px);
+      }
+
+      .send-icon-btn svg {
+        width: 36px;
+        height: 36px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .send-icon-btn.whatsapp svg {
+        stroke: #25d366;
+      }
+
+      .send-icon-btn.instagram svg {
+        stroke: var(--dorado-rolex);
+      }
+
+      .send-icon-label {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.6);
+      }
+
+      .send-icon-btn:hover .send-icon-label {
+        color: var(--dorado-rolex);
+      }
+
+      .send-options-cancel {
+        margin-top: 1.25rem;
+        background: none;
+        border: none;
+        color: rgba(255,255,255,0.35);
+        font-size: 0.8rem;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+        text-transform: uppercase;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        transition: color 0.2s ease;
+      }
+
+      .send-options-cancel:hover {
+        color: rgba(255,255,255,0.65);
+      }
+
+      .form-feedback {
+        margin-top: 1.5rem;
+        padding: 1.2rem 1.5rem;
+        border-left: 3px solid var(--dorado-rolex);
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        line-height: 1.6;
+        display: none;
+      }
+
+      .form-feedback.success {
+        display: block;
+        background: rgba(201, 162, 77, 0.08);
+        border-color: var(--dorado-rolex);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .form-feedback.error {
+        display: block;
+        background: rgba(180, 50, 50, 0.1);
+        border-color: #c94d4d;
+        color: rgba(255, 180, 180, 0.9);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        padding: 4rem 2rem 3rem;
+        background: var(--verde-profundo);
+        border-top: 1px solid rgba(201, 162, 77, 0.2);
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .footer-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .footer-logo img {
+        height: 80px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+        opacity: 0.8;
+      }
+
+      .footer-text {
+        font-weight: 300;
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-social {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        margin: 2rem 0 2.5rem;
+      }
+
+      .footer-social a {
+        color: rgba(201, 162, 77, 0.7);
+        text-decoration: none;
+        font-size: 1.4rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .footer-social a:hover {
+        color: var(--dorado-rolex);
+        transform: translateY(-2px);
+      }
+
+      .footer-social svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .footer-year {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 300;
+        font-size: 0.85rem;
+        letter-spacing: 3px;
+        color: rgba(201, 162, 77, 0.7);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <nav class="nav-left">
+          <a href="#inicio">Inicio</a>
+          <a href="#historia">Historia</a>
+        </nav>
+
+        <div class="logo-center">
+          <img src="lOGO.png" alt="LUCBA Mixology">
+        </div>
+
+        <nav class="nav-right">
+          <a href="#imagenes">Imágenes</a>
+          <a href="#cocteles">Cócteles</a>
+        </nav>
+
+        <div class="hamburger" onclick="toggleMenu()"></div>
+      </div>
+    </header>
+
+    <div class="mobile-menu">
+      <nav>
+        <a href="#inicio" onclick="toggleMenu()">Inicio</a>
+        <a href="#historia" onclick="toggleMenu()">Historia</a>
+        <a href="#cocteles" onclick="toggleMenu()">Cócteles</a>
+        <a href="#imagenes" onclick="toggleMenu()">Imágenes</a>
+        <a href="#planes" onclick="toggleMenu()">Planes</a>
+        <a href="#evento" onclick="toggleMenu()">Evento</a>
+      </nav>
+    </div>
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <h1>Cada momento merece su atmósfera</h1>
+        <div class="divider"></div>
+        <p>No creamos bebidas. Diseñamos la noche que recordarás.</p>
+      </div>
+    </section>
+
+    <section class="historia" id="historia">
+      <div class="historia-container">
+        <h2 class="section-title">El Origen</h2>
+        <div class="historia-text">
+          <p>LUCBA nació de una pregunta simple:</p>
+          <p style="margin-top: 2rem;">¿Qué convierte un momento en una experiencia?</p>
+          <p style="margin-top: 2rem;">No es solo el líquido en la copa. Es la luz, el ritmo, el silencio entre palabras, la textura del hielo, el aroma que anticipa. Es diseño puro aplicado a la noche.</p>
+          <p style="margin-top: 2rem;">Cada cóctel es una decisión estética. Cada evento, una atmósfera calculada. Porque la elegancia no grita. Se siente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="experiencia" id="cocteles">
+      <div class="experiencia-container">
+        <h2 class="section-title">Diseña tu experiencia</h2>
+
+        <div class="experiencia-grid">
+          <div class="copa-container">
+            <div class="copa-wrapper">
+              <div class="copa-base"></div>
+              <div class="copa-stem"></div>
+              <div class="copa-glass">
+                <div class="liquid" id="liquid"></div>
+                <div class="ice-cubes" id="iceCubes">
+                  <div class="ice-cube"></div>
+                  <div class="ice-cube"></div>
+                </div>
+              </div>
+            </div>
+            <div class="copa-name" id="copaName">Selecciona un cóctel</div>
+          </div>
+
+          <div class="ingredientes-panel">
+            <div class="cocktail-selector">
+              <div class="cocktail-category">
+                <div class="cocktail-category-header" onclick="toggleCategory('directos')">
+                  <span class="category-arrow" id="arrow-directos">&#9654;</span>
+                  <h3>Directos</h3>
+                </div>
+                <div class="cocktail-buttons" id="category-directos">
+                  <button class="cocktail-btn" data-cocktail="Negroni">Negroni</button>
+                  <button class="cocktail-btn" data-cocktail="Old Fashioned">Old Fashioned</button>
+                  <button class="cocktail-btn" data-cocktail="Manhattan">Manhattan</button>
+                  <button class="cocktail-btn" data-cocktail="Boulevardier">Boulevardier</button>
+                  <button class="cocktail-btn" data-cocktail="Sazerac">Sazerac</button>
+                  <button class="cocktail-btn" data-cocktail="Vieux Carré">Vieux Carré</button>
+                  <button class="cocktail-btn" data-cocktail="Rob Roy">Rob Roy</button>
+                  <button class="cocktail-btn" data-cocktail="Americano">Americano</button>
+                </div>
+              </div>
+
+              <div class="cocktail-category">
+                <div class="cocktail-category-header" onclick="toggleCategory('agitados')">
+                  <span class="category-arrow" id="arrow-agitados">&#9654;</span>
+                  <h3>Agitados</h3>
+                </div>
+                <div class="cocktail-buttons" id="category-agitados">
+                  <button class="cocktail-btn" data-cocktail="Margarita">Margarita</button>
+                  <button class="cocktail-btn" data-cocktail="Daiquiri">Daiquiri</button>
+                  <button class="cocktail-btn" data-cocktail="Espresso Martini">Espresso Martini</button>
+                  <button class="cocktail-btn" data-cocktail="Cosmopolitan">Cosmopolitan</button>
+                  <button class="cocktail-btn" data-cocktail="Whisky Sour">Whisky Sour</button>
+                  <button class="cocktail-btn" data-cocktail="Clover Club">Clover Club</button>
+                  <button class="cocktail-btn" data-cocktail="Gimlet">Gimlet</button>
+                  <button class="cocktail-btn" data-cocktail="French 75">French 75</button>
+                  <button class="cocktail-btn" data-cocktail="Bee's Knees">Bee's Knees</button>
+                  <button class="cocktail-btn" data-cocktail="Sidecar">Sidecar</button>
+                  <button class="cocktail-btn" data-cocktail="Aviation">Aviation</button>
+                  <button class="cocktail-btn" data-cocktail="Corpse Reviver">Corpse Reviver</button>
+                </div>
+              </div>
+
+              <div class="cocktail-category">
+                <div class="cocktail-category-header" onclick="toggleCategory('refrescados')">
+                  <span class="category-arrow" id="arrow-refrescados">&#9654;</span>
+                  <h3>Refrescados</h3>
+                </div>
+                <div class="cocktail-buttons" id="category-refrescados">
+                  <button class="cocktail-btn" data-cocktail="Mojito">Mojito</button>
+                  <button class="cocktail-btn" data-cocktail="Piña Colada">Piña Colada</button>
+                  <button class="cocktail-btn" data-cocktail="Mint Julep">Mint Julep</button>
+                  <button class="cocktail-btn" data-cocktail="Frozen Margarita">Frozen Margarita</button>
+                  <button class="cocktail-btn" data-cocktail="Caipirinha">Caipirinha</button>
+                  <button class="cocktail-btn" data-cocktail="Mai Tai">Mai Tai</button>
+                  <button class="cocktail-btn" data-cocktail="Aperol Spritz">Aperol Spritz</button>
+                  <button class="cocktail-btn" data-cocktail="Paloma">Paloma</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ingredientes-list">
+              <h4>Ingredientes disponibles</h4>
+              <div class="ingredientes-container-wrapper">
+                <div id="ingredientesPlaceholder" class="ingredientes-placeholder">
+                  Selecciona un cóctel para ver ingredientes
+                </div>
+                <div id="ingredientesContainer"></div>
+              </div>
+            </div>
+
+            <button class="reset-btn" onclick="resetExperience()">Reiniciar experiencia</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="imagenes" id="imagenes">
+      <div class="imagenes-container">
+        <h2 class="section-title">Atmósferas visuales</h2>
+        <div class="imagenes-grid">
+          <div class="gallery-track" id="galleryTrack">
+            <div class="imagen-item"><img src="primero.jpg" alt="Cóctel oscuro elegante"></div>
+            <div class="imagen-item"><img src="segundo.jpg" alt="Cóctel con hielo"></div>
+            <div class="imagen-item"><img src="tercero.jpg" alt="Cóctel premium"></div>
+            <div class="imagen-item"><img src="cuarto.jpg" alt="Barra de bar premium"></div>
+            <div class="imagen-item"><img src="quinto.jpg" alt="Detalle de copa"></div>
+            <div class="imagen-item"><img src="sexto.jpg" alt="Ambiente nocturno"></div>
+            <div class="imagen-item"><img src="primero.jpg" alt="Cóctel oscuro elegante"></div>
+            <div class="imagen-item"><img src="segundo.jpg" alt="Cóctel con hielo"></div>
+            <div class="imagen-item"><img src="tercero.jpg" alt="Cóctel premium"></div>
+            <div class="imagen-item"><img src="cuarto.jpg" alt="Barra de bar premium"></div>
+            <div class="imagen-item"><img src="quinto.jpg" alt="Detalle de copa"></div>
+            <div class="imagen-item"><img src="sexto.jpg" alt="Ambiente nocturno"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="planes" id="planes">
+      <div class="planes-container">
+        <h2 class="section-title">Planes LUCBA</h2>
+        <div class="planes-grid">
+
+          <div class="plan-card" data-plan="Nuit Privée" onclick="togglePlan(this)">
+            <div class="plan-visual plata">
+              <div class="pv-shine"></div>
+              <div class="pv-foil">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path d="M0,70 Q25,55 50,72 T100,68 L100,100 L0,100 Z" />
+                </svg>
+              </div>
+              <div class="pv-top">
+                <div class="pv-chip"></div>
+                <div class="pv-tier">Plata</div>
+              </div>
+              <div class="pv-body">
+                <div class="pv-brand">LUCBA</div>
+                <div class="pv-name">Private Experience</div>
+                <div class="pv-meta">Hasta 30 invitados &middot; Bartender dedicado</div>
+              </div>
+            </div>
+            <h3 class="plan-nombre">Private Experience</h3>
+            <p class="plan-descripcion">Una ceremonia privada para celebraciones íntimas. Hasta 30 personas en un ambiente de absoluta atención personalizada.</p>
+            <ul class="plan-detalles">
+              <li>Hasta 30 invitados</li>
+              <li>3 cócteles de autor</li>
+              <li>Bartender dedicado</li>
+              <li>Setup premium</li>
+            </ul>
+            <p class="plan-precio">Desde $22.90 USD</p>
+          </div>
+
+          <div class="plan-card" data-plan="Maison Signature" onclick="togglePlan(this)">
+            <div class="plan-visual oro">
+              <div class="pv-shine"></div>
+              <div class="pv-foil">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path d="M0,70 Q25,55 50,72 T100,68 L100,100 L0,100 Z" />
+                </svg>
+              </div>
+              <div class="pv-top">
+                <div class="pv-chip"></div>
+                <div class="pv-tier">Oro</div>
+              </div>
+              <div class="pv-body">
+                <div class="pv-brand">LUCBA</div>
+                <div class="pv-name">Exclusive Signature</div>
+                <div class="pv-meta">30 a 80 invitados &middot; Equipo completo</div>
+              </div>
+            </div>
+            <h3 class="plan-nombre">Exclusive Signature</h3>
+            <p class="plan-descripcion">La experiencia corporativa que deja marca. De 30 a 80 personas en un ambiente diseñado para impresionar.</p>
+            <ul class="plan-detalles">
+              <li>De 30 a 80 invitados</li>
+              <li>5 cócteles signature</li>
+              <li>Equipo completo</li>
+              <li>Personalización de marca</li>
+            </ul>
+            <p class="plan-precio">Desde $45.90 USD</p>
+          </div>
+
+          <div class="plan-card" data-plan="Grand Reserve" onclick="togglePlan(this)">
+            <div class="plan-visual verde">
+              <div class="pv-shine"></div>
+              <div class="pv-foil">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path d="M0,70 Q25,55 50,72 T100,68 L100,100 L0,100 Z" />
+                </svg>
+              </div>
+              <div class="pv-top">
+                <div class="pv-chip"></div>
+                <div class="pv-tier">Verde</div>
+              </div>
+              <div class="pv-body">
+                <div class="pv-brand">LUCBA</div>
+                <div class="pv-name">VIP Reserve</div>
+                <div class="pv-meta">Más de 80 invitados &middot; Producción completa</div>
+              </div>
+            </div>
+            <h3 class="plan-nombre">VIP Reserve</h3>
+            <p class="plan-descripcion">Lo extraordinario sin límites. Para eventos de más de 80 personas que buscan la experiencia completa LUCBA.</p>
+            <ul class="plan-detalles">
+              <li>Más de 80 invitados</li>
+              <li>Menú de cócteles ilimitado</li>
+              <li>Equipo especializado</li>
+              <li>Producción completa</li>
+            </ul>
+            <p class="plan-precio">Desde $85.90 USD</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="evento" id="evento">
+      <div class="evento-container">
+        <h2 class="section-title">Tu evento</h2>
+
+        <form id="eventoForm" onsubmit="return false;">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tipoEvento">Tipo de evento</label>
+            <select id="tipoEvento" required onchange="handleTipoEventoChange()">
+              <option value="">Selecciona una opción</option>
+              <option value="Cumpleaños">Cumpleaños</option>
+              <option value="Boda">Boda</option>
+              <option value="Evento corporativo">Evento corporativo</option>
+              <option value="Fiesta privada">Fiesta privada</option>
+              <option value="Lanzamiento de marca">Lanzamiento de marca</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <div id="otroTipoEventoContainer">
+              <input type="text" id="otroTipoEvento" placeholder="Especifica el tipo de evento">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha del evento</label>
+            <input type="date" id="fecha" required>
+          </div>
+
+          <div class="form-group">
+            <label>Lugar</label>
+            <div class="location-selector">
+              <div class="location-type-tabs">
+                <button type="button" class="loc-tab active" onclick="switchLocTab('interior', this)">Interior</button>
+                <button type="button" class="loc-tab" onclick="switchLocTab('exterior', this)">Exterior</button>
+                <button type="button" class="loc-tab" onclick="switchLocTab('rooftop', this)">Rooftop</button>
+                <button type="button" class="loc-tab" onclick="switchLocTab('salon', this)">Salón</button>
+                <button type="button" class="loc-tab" onclick="switchLocTab('otro', this)">Otro</button>
+              </div>
+
+              <div class="location-grid-container active" id="loc-interior">
+                <div class="zone-label">Zona del espacio</div>
+                <div class="zone-grid cols-3">
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Sala principal</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Comedor</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Terraza cubierta</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Jardín interno</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Lounge</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Otro interior</button>
+                </div>
+              </div>
+
+              <div class="location-grid-container" id="loc-exterior">
+                <div class="zone-label">Tipo de exterior</div>
+                <div class="zone-grid cols-3">
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Jardín privado</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Piscina</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Playa / Laguna</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Patio central</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Hacienda</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Otro exterior</button>
+                </div>
+              </div>
+
+              <div class="location-grid-container" id="loc-rooftop">
+                <div class="zone-label">Características</div>
+                <div class="zone-grid cols-2">
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Descubierto</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Con toldo</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Vista panorámica</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Privado / exclusivo</button>
+                </div>
+              </div>
+
+              <div class="location-grid-container" id="loc-salon">
+                <div class="zone-label">Tipo de salón</div>
+                <div class="zone-grid cols-3">
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Hotel 5 estrellas</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Salón de eventos</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Galería / Loft</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Club privado</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Penthouse</button>
+                  <button type="button" class="zone-btn" onclick="selectZone(this)">Otro salón</button>
+                </div>
+              </div>
+
+              <div class="location-grid-container" id="loc-otro">
+                <div class="zone-label">Describe tu espacio</div>
+              </div>
+
+              <input
+                type="text"
+                class="location-text-input"
+                id="lugarDetalle"
+                placeholder="Dirección o nombre del lugar (opcional)"
+                oninput="updateLocationSummary()"
+              >
+              <div class="location-summary" id="locationSummary"></div>
+            </div>
+            <input type="hidden" id="lugar" required>
+          </div>
+
+          <div class="form-group">
+            <label>Cócteles seleccionados</label>
+            <div class="selected-cocktails" id="selectedCocktailsDisplay">
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">Selecciona cócteles en la sección anterior</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="otrosCocteles">Otros cócteles (opcional)</label>
+            <input type="text" id="otrosCocteles" placeholder="Ej: Gin Tonic, Aperol Spritz, Whisky Sour">
+          </div>
+
+          <div class="form-group">
+            <label>Planes seleccionados</label>
+            <div class="selected-planes" id="selectedPlanesDisplay">
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">Selecciona un plan en la sección anterior</span>
+            </div>
+          </div>
+
+          <button type="button" class="submit-btn" id="submitBtn" onclick="handleSubmitClick()">
+            <span class="btn-label">Enviar solicitud</span>
+          </button>
+
+          <div class="send-options" id="sendOptions">
+            <p class="send-options-title">Elige cómo enviarnos tu solicitud</p>
+            <div class="send-icons">
+              <button type="button" class="send-icon-btn whatsapp" onclick="sendVia('whatsapp')">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span class="send-icon-label">WhatsApp</span>
+              </button>
+              <button type="button" class="send-icon-btn instagram" onclick="sendVia('instagram')">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span class="send-icon-label">Instagram</span>
+              </button>
+            </div>
+            <button type="button" class="send-options-cancel" onclick="cancelSend()">Cancelar</button>
+          </div>
+
+          <div class="form-feedback" id="formFeedback"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-logo">
+          <img src="lOGO.png" alt="LUCBA Mixology">
+        </div>
+        <p class="footer-text">Diseñamos experiencias que se sienten, no se explican.</p>
+
+        <div class="footer-social">
+          <a href="https://www.instagram.com/lucbacocktails/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://wa.me/51998307296" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </a>
+          <a href="mailto:contacto@lucba.com" aria-label="Email">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <p class="footer-year">&copy; 2026 LUCBA &mdash; Experiencias Nocturnas</p>
+      </div>
+    </footer>
+
+    <script>
+      const cocktailDatabase = {
+        'Negroni': { ingredientes: ['Campari', 'Vermut Rojo', 'Gin'], color: '#8B2F39' },
+        'Old Fashioned': { ingredientes: ['Bourbon', 'Whisky', 'Bitters'], color: '#A0522D' },
+        'Manhattan': { ingredientes: ['Whisky', 'Vermut Rojo', 'Bitters'], color: '#8B4513' },
+        'Boulevardier': { ingredientes: ['Bourbon', 'Campari', 'Vermut Rojo'], color: '#8B2F39' },
+        'Sazerac': { ingredientes: ['Whisky', 'Absenta', 'Bitters'], color: '#8B7355' },
+        'Vieux Carré': { ingredientes: ['Whisky', 'Cognac', 'Vermut Rojo'], color: '#A0522D' },
+        'Rob Roy': { ingredientes: ['Whisky Escocés', 'Vermut Rojo'], color: '#8B4513' },
+        'Americano': { ingredientes: ['Campari', 'Vermut Rojo', 'Soda'], color: '#DC143C' },
+        'Margarita': { ingredientes: ['Tequila', 'Triple Sec', 'Limón'], color: '#F0E68C' },
+        'Daiquiri': { ingredientes: ['Ron Blanco', 'Lima', 'Limón'], color: '#F5DEB3' },
+        'Espresso Martini': { ingredientes: ['Vodka', 'Café Espresso', 'Licor de Café'], color: '#3E2723' },
+        'Cosmopolitan': { ingredientes: ['Vodka', 'Triple Sec', 'Limón', 'Arándano'], color: '#DC143C' },
+        'Whisky Sour': { ingredientes: ['Whisky', 'Limón', 'Clara de Huevo'], color: '#FFD700' },
+        'Clover Club': { ingredientes: ['Gin', 'Frambuesa', 'Clara de Huevo', 'Limón'], color: '#DC143C' },
+        'Gimlet': { ingredientes: ['Gin', 'Lima', 'Jarabe Simple'], color: '#90EE90' },
+        'French 75': { ingredientes: ['Gin', 'Limón', 'Champagne'], color: '#F0E68C' },
+        'Bee\'s Knees': { ingredientes: ['Gin', 'Miel', 'Limón'], color: '#FFD700' },
+        'Sidecar': { ingredientes: ['Cognac', 'Triple Sec', 'Limón'], color: '#DEB887' },
+        'Aviation': { ingredientes: ['Gin', 'Marrasquino', 'Violeta', 'Limón'], color: '#E6E6FA' },
+        'Corpse Reviver': { ingredientes: ['Gin', 'Lillet Blanc', 'Triple Sec', 'Limón', 'Absenta'], color: '#F0E68C' },
+        'Mojito': { ingredientes: ['Ron Blanco', 'Lima', 'Menta', 'Soda'], color: '#98D8C8' },
+        'Piña Colada': { ingredientes: ['Ron Oscuro', 'Crema de Coco', 'Piña'], color: '#FFF8DC' },
+        'Mint Julep': { ingredientes: ['Bourbon', 'Menta', 'Jarabe Simple'], color: '#98FB98' },
+        'Frozen Margarita': { ingredientes: ['Tequila', 'Triple Sec', 'Lima'], color: '#90EE90' },
+        'Caipirinha': { ingredientes: ['Cachaça', 'Lima', 'Azúcar'], color: '#90EE90' },
+        'Mai Tai': { ingredientes: ['Ron Oscuro', 'Ron Blanco', 'Triple Sec', 'Lima'], color: '#FFB347' },
+        'Aperol Spritz': { ingredientes: ['Aperol', 'Prosecco', 'Soda'], color: '#FF8C00' },
+        'Paloma': { ingredientes: ['Tequila', 'Toronja', 'Lima', 'Soda'], color: '#FFB6C1' }
+      };
+
+      const ingredientColors = {
+        'Campari': '#8B2F39', 'Vermut Rojo': '#DC143C', 'Gin': '#4A5D23',
+        'Bourbon': '#8B7355', 'Whisky': '#A0522D', 'Whisky Escocés': '#A0522D',
+        'Tequila': '#F0E68C', 'Ron Blanco': '#F5DEB3', 'Ron Oscuro': '#8B4513',
+        'Vodka': '#E8E8D0', 'Cognac': '#8B4513', 'Cachaça': '#F5DEB3',
+        'Café Espresso': '#3E2723', 'Licor de Café': '#3E2723', 'Triple Sec': '#DEB887',
+        'Limón': '#FFD700', 'Lima': '#90EE90', 'Menta': '#98FB98',
+        'Crema de Coco': '#FFF8DC', 'Piña': '#FFE4B5', 'Arándano': '#DC143C',
+        'Bitters': '#8B4513', 'Absenta': '#98FB98', 'Soda': '#E8E8D0',
+        'Clara de Huevo': '#FFFACD', 'Frambuesa': '#DC143C', 'Jarabe Simple': '#FFFACD',
+        'Champagne': '#F0E68C', 'Miel': '#FFD700', 'Marrasquino': '#DC143C',
+        'Violeta': '#E6E6FA', 'Lillet Blanc': '#F0E68C', 'Azúcar': '#FFFACD',
+        'Aperol': '#FF8C00', 'Prosecco': '#F0E68C', 'Toronja': '#FFB6C1'
+      };
+
+      const planLabels = {
+        'Nuit Privée': 'Private Experience',
+        'Maison Signature': 'Exclusive Signature',
+        'Grand Reserve': 'VIP Reserve'
+      };
+
+      let activeCocktail = null;
+      let selectedCocktails = [];
+      let selectedIngredientColors = [];
+      let selectedPlanes = [];
+      let selectedLocType = 'Interior';
+      let selectedLocZone = '';
+
+      function switchLocTab(type, el) {
+        document.querySelectorAll('.loc-tab').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+        document.querySelectorAll('.location-grid-container').forEach(c => c.classList.remove('active'));
+        const target = document.getElementById('loc-' + type);
+        if (target) target.classList.add('active');
+        selectedLocType = el.textContent.trim();
+        selectedLocZone = '';
+        document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('selected'));
+        updateLocationSummary();
+      }
+
+      function selectZone(el) {
+        document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedLocZone = el.textContent.trim();
+        updateLocationSummary();
+      }
+
+      function updateLocationSummary() {
+        const detalle = document.getElementById('lugarDetalle').value.trim();
+        const parts = [];
+        if (selectedLocType) parts.push(selectedLocType);
+        if (selectedLocZone) parts.push(selectedLocZone);
+        if (detalle) parts.push(detalle);
+        const summary = document.getElementById('locationSummary');
+        const hiddenLugar = document.getElementById('lugar');
+        if (parts.length > 0) {
+          const text = parts.join(' \u2014 ');
+          summary.textContent = text;
+          summary.classList.add('visible');
+          hiddenLugar.value = text;
+        } else {
+          summary.classList.remove('visible');
+          hiddenLugar.value = '';
+        }
+      }
+
+      function toggleMenu() {
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+      }
+
+      function toggleCategory(categoryId) {
+        const categoryElement = document.getElementById('category-' + categoryId);
+        const arrowElement = document.getElementById('arrow-' + categoryId);
+        categoryElement.classList.toggle('expanded');
+        arrowElement.classList.toggle('expanded');
+      }
+
+      function togglePlan(element) {
+        const planName = element.dataset.plan;
+        if (selectedPlanes.includes(planName)) {
+          selectedPlanes = selectedPlanes.filter(p => p !== planName);
+          element.classList.remove('selected');
+        } else {
+          selectedPlanes.push(planName);
+          element.classList.add('selected');
+        }
+        updatePlanesDisplay();
+      }
+
+      function updatePlanesDisplay() {
+        const display = document.getElementById('selectedPlanesDisplay');
+        if (selectedPlanes.length === 0) {
+          display.innerHTML = '<span style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">Selecciona un plan en la sección anterior</span>';
+        } else {
+          display.innerHTML = selectedPlanes.map(p => '<span class="plan-tag">' + (planLabels[p] || p) + '</span>').join('');
+        }
+      }
+
+      function initGalleryZoom() {
+        const items = document.querySelectorAll('.imagen-item');
+        if (items.length === 0) return;
+
+        function applyZoom() {
+          const windowWidth = window.innerWidth;
+          const itemWidth = windowWidth > 968 ? 300 : 280;
+          const gap = windowWidth > 968 ? 48 : 32;
+          const totalWidth = itemWidth + gap;
+          const track = document.getElementById('galleryTrack');
+          const trackPosition = Math.abs(parseFloat(getComputedStyle(track).transform.split(',')[4]) || 0);
+          const centerPosition = windowWidth / 2;
+
+          items.forEach(item => item.classList.remove('zoom-active'));
+          items.forEach((item, index) => {
+            const itemPosition = (index * totalWidth) - trackPosition + (itemWidth / 2);
+            const distanceFromCenter = Math.abs(itemPosition - centerPosition);
+            if (distanceFromCenter < itemWidth / 2) {
+              item.classList.add('zoom-active');
+            }
+          });
+        }
+
+        applyZoom();
+        setInterval(applyZoom, 3000);
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.cocktail-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const cocktailName = this.dataset.cocktail;
+
+            if (activeCocktail === cocktailName) {
+              if (selectedCocktails.includes(cocktailName)) {
+                selectedCocktails = selectedCocktails.filter(c => c !== cocktailName);
+                this.classList.remove('selected');
+              } else {
+                selectedCocktails.push(cocktailName);
+                this.classList.add('selected');
+              }
+              updateEventForm();
+            } else {
+              document.querySelectorAll('.cocktail-btn').forEach(b => b.classList.remove('active'));
+              this.classList.add('active');
+              if (!selectedCocktails.includes(cocktailName)) {
+                selectedCocktails.push(cocktailName);
+              }
+              document.querySelectorAll('.cocktail-btn').forEach(b => {
+                const name = b.dataset.cocktail;
+                b.classList.toggle('selected', selectedCocktails.includes(name));
+              });
+              activeCocktail = cocktailName;
+              updateAvailableIngredients();
+              updateCopaDisplay();
+              updateEventForm();
+            }
+          });
+        });
+
+        const ingredientesContainer = document.getElementById('ingredientesContainer');
+        ingredientesContainer.addEventListener('click', function(e) {
+          if (e.target.classList.contains('ingrediente-btn')) {
+            const color = e.target.dataset.color;
+            if (e.target.classList.contains('selected')) {
+              e.target.classList.remove('selected');
+              const index = selectedIngredientColors.indexOf(color);
+              if (index > -1) selectedIngredientColors.splice(index, 1);
+            } else {
+              e.target.classList.add('selected');
+              selectedIngredientColors.push(color);
+            }
+            updateLiquid();
+          }
+        });
+
+        initGalleryZoom();
+      });
+
+      function updateAvailableIngredients() {
+        const ingredientesContainer = document.getElementById('ingredientesContainer');
+        const placeholder = document.getElementById('ingredientesPlaceholder');
+        selectedIngredientColors = [];
+        if (!activeCocktail) {
+          placeholder.style.display = 'block';
+          ingredientesContainer.innerHTML = '';
+          updateLiquid();
+          return;
+        }
+        placeholder.style.display = 'none';
+        const cocktailData = cocktailDatabase[activeCocktail];
+        if (!cocktailData) return;
+        ingredientesContainer.innerHTML = '';
+        cocktailData.ingredientes.forEach(ingrediente => {
+          const btn = document.createElement('button');
+          btn.className = 'ingrediente-btn';
+          btn.dataset.ingrediente = ingrediente;
+          btn.dataset.color = ingredientColors[ingrediente];
+          btn.textContent = ingrediente;
+          ingredientesContainer.appendChild(btn);
+        });
+        updateLiquid();
+      }
+
+      function updateCopaDisplay() {
+        const copaName = document.getElementById('copaName');
+        const iceCubes = document.getElementById('iceCubes');
+        if (!activeCocktail) {
+          copaName.textContent = 'Selecciona un cóctel';
+          iceCubes.style.opacity = '0';
+        } else {
+          copaName.textContent = activeCocktail;
+          iceCubes.style.opacity = '1';
+        }
+      }
+
+      function updateLiquid() {
+        const liquid = document.getElementById('liquid');
+        if (selectedIngredientColors.length === 0) {
+          liquid.style.height = '0%';
+          return;
+        }
+        const mixedColor = mixColors(selectedIngredientColors);
+        const targetHeight = Math.min(20 + (selectedIngredientColors.length * 15), 70);
+        liquid.style.height = targetHeight + '%';
+        liquid.style.background = 'linear-gradient(180deg, ' + mixedColor + ' 0%, ' + adjustBrightness(mixedColor, -20) + ' 100%)';
+      }
+
+      function mixColors(colors) {
+        if (colors.length === 0) return 'rgba(201, 162, 77, 0.6)';
+        var r = 0, g = 0, b = 0;
+        colors.forEach(function(color) {
+          var rgb = hexToRgb(color);
+          r += rgb.r; g += rgb.g; b += rgb.b;
+        });
+        return 'rgba(' + Math.floor(r / colors.length) + ', ' + Math.floor(g / colors.length) + ', ' + Math.floor(b / colors.length) + ', 0.7)';
+      }
+
+      function hexToRgb(hex) {
+        var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result
+          ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) }
+          : { r: 201, g: 162, b: 77 };
+      }
+
+      function adjustBrightness(color, percent) {
+        var rgb = color.match(/\d+/g);
+        if (!rgb) return color;
+        var r = Math.max(0, Math.min(255, parseInt(rgb[0]) + percent));
+        var g = Math.max(0, Math.min(255, parseInt(rgb[1]) + percent));
+        var b = Math.max(0, Math.min(255, parseInt(rgb[2]) + percent));
+        return 'rgba(' + r + ', ' + g + ', ' + b + ', 0.7)';
+      }
+
+      function resetExperience() {
+        activeCocktail = null;
+        selectedCocktails = [];
+        selectedIngredientColors = [];
+        document.querySelectorAll('.cocktail-btn').forEach(btn => btn.classList.remove('selected', 'active'));
+        document.querySelectorAll('.cocktail-buttons').forEach(category => category.classList.remove('expanded'));
+        document.querySelectorAll('.category-arrow').forEach(arrow => arrow.classList.remove('expanded'));
+        updateAvailableIngredients();
+        updateCopaDisplay();
+        updateLiquid();
+        updateEventForm();
+      }
+
+      function updateEventForm() {
+        const display = document.getElementById('selectedCocktailsDisplay');
+        if (selectedCocktails.length === 0) {
+          display.innerHTML = '<span style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">Selecciona cócteles en la sección anterior</span>';
+        } else {
+          display.innerHTML = selectedCocktails.map(c => '<span class="cocktail-tag">' + c + '</span>').join('');
+        }
+      }
+
+      function handleTipoEventoChange() {
+        const tipoEvento = document.getElementById('tipoEvento').value;
+        const otroContainer = document.getElementById('otroTipoEventoContainer');
+        if (tipoEvento === 'Otro') {
+          otroContainer.classList.add('visible');
+          document.getElementById('otroTipoEvento').required = true;
+        } else {
+          otroContainer.classList.remove('visible');
+          document.getElementById('otroTipoEvento').required = false;
+          document.getElementById('otroTipoEvento').value = '';
+        }
+      }
+
+      function showFeedback(type, message) {
+        const feedback = document.getElementById('formFeedback');
+        feedback.className = 'form-feedback ' + type;
+        feedback.textContent = message;
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      var pendingPayload = null;
+
+      function handleSubmitClick() {
+        var feedback = document.getElementById('formFeedback');
+        feedback.className = 'form-feedback';
+        var nombre = document.getElementById('nombre').value.trim();
+        var fecha = document.getElementById('fecha').value;
+        var lugar = document.getElementById('lugar').value.trim();
+        var tipoEventoSelect = document.getElementById('tipoEvento').value;
+        var otroTipoEvento = document.getElementById('otroTipoEvento').value.trim();
+        var otrosCocteles = document.getElementById('otrosCocteles').value.trim();
+
+        if (!nombre || !fecha || !tipoEventoSelect) {
+          showFeedback('error', 'Por favor completa todos los campos obligatorios antes de continuar.');
+          return;
+        }
+        if (!lugar) {
+          showFeedback('error', 'Por favor indica la ubicación del evento usando el selector de lugar.');
+          return;
+        }
+        if (tipoEventoSelect === 'Otro' && !otroTipoEvento) {
+          showFeedback('error', 'Por favor especifica el tipo de evento.');
+          return;
+        }
+
+        var todosLosCocteles = selectedCocktails.slice();
+        if (otrosCocteles) {
+          otrosCocteles.split(',').map(function(c) { return c.trim(); }).filter(function(c) { return c; }).forEach(function(c) { todosLosCocteles.push(c); });
+        }
+        if (todosLosCocteles.length === 0) {
+          showFeedback('error', 'Selecciona al menos un cóctel o agrega otros en el campo correspondiente.');
+          return;
+        }
+
+        var tipoEvento = tipoEventoSelect === 'Otro' ? otroTipoEvento : tipoEventoSelect;
+        pendingPayload = {
+          nombre, tipoEvento, fecha, lugar,
+          cocteles: todosLosCocteles,
+          planes: selectedPlanes.slice(),
+          timestamp: new Date().toISOString(),
+          source: 'lucba-web'
+        };
+
+        document.getElementById('sendOptions').classList.add('visible');
+        document.getElementById('sendOptions').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function cancelSend() {
+        document.getElementById('sendOptions').classList.remove('visible');
+        pendingPayload = null;
+      }
+
+      function buildPremiumMessage(payload) {
+        var fechaFormateada = new Date(payload.fecha + 'T12:00:00').toLocaleDateString('es-ES', {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        var coctelesStr = payload.cocteles.map(function(c) { return '  \u2022 ' + c; }).join('\n');
+
+        var planesPart = '';
+        if (payload.planes.length > 0) {
+          var nombresPlanes = payload.planes.map(function(p) { return planLabels[p] || p; });
+          if (nombresPlanes.length === 1) {
+            planesPart = '\n\nMe interesa adquirir el plan ' + nombresPlanes[0] +
+              ', el servicio premium de LUCBA, y me gustaría recibir información para continuar con la reserva.';
+          } else {
+            planesPart = '\n\nMe interesan los siguientes planes de LUCBA:\n' +
+              nombresPlanes.map(function(p) { return '  \u2022 ' + p; }).join('\n') +
+              '\nMe gustaría recibir información para continuar con estos servicios premium.';
+          }
+        } else {
+          planesPart = '\n\nMe gustaría recibir información sobre los servicios premium de LUCBA.';
+        }
+
+        return 'Hola, soy ' + payload.nombre + '. Estoy interesado en una experiencia exclusiva con LUCBA.\n\n' +
+          'Tipo de evento: ' + payload.tipoEvento + '\n' +
+          'Fecha: ' + fechaFormateada + '\n' +
+          'Lugar: ' + payload.lugar + '\n\n' +
+          'Selección de cócteles:\n' + coctelesStr +
+          planesPart + '\n\n' +
+          'Quedo atento a su respuesta para coordinar cada detalle de esta ocasión. Gracias.';
+      }
+
+      async function sendVia(platform) {
+        if (!pendingPayload) return;
+        var message = buildPremiumMessage(pendingPayload);
+        try { await navigator.clipboard.writeText(message); } catch (_) {}
+        document.getElementById('sendOptions').classList.remove('visible');
+        if (platform === 'whatsapp') {
+          window.open('https://wa.me/51998307296?text=' + encodeURIComponent(message), '_blank');
+        } else {
+          window.open('https://www.instagram.com/lucbacocktails/', '_blank');
+        }
+        showFeedback('success',
+          'Tu solicitud ha sido preparada, ' + pendingPayload.nombre + '. El mensaje se abrió en ' + (platform === 'whatsapp' ? 'WhatsApp' : 'Instagram') + ' \u2014 también fue copiado al portapapeles por si lo necesitas.'
+        );
+        pendingPayload = null;
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    </script>
+  </body>
+</html>
